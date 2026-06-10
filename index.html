@@ -67,7 +67,7 @@
             <output style="padding-inline: 0; padding-block: 0.25rem; font-size: 0.75rem;">Select the type of filament used for this project.</output>
 
             <div class="field label large border" style="margin-block-start: 1.75rem;">
-                <input type="number" id="filamentCost" value="35" min="0">
+                <input type="number" id="filamentCost" value="45" min="0">
                 <label>Filament Cost (RM per 1kg)</label>
                 <output style="padding-inline: 0;">Enter the price you paid for a 1kg spool.</output>
             </div>
@@ -111,7 +111,7 @@
             </div>
         </article>
 
-        <article class="s12 border large-padding" id="projElec">
+        <article class="s12 border large-padding" id="projLabor">
             <h6 class="primary-text" style="margin-bottom: 0;">Labor & Profit</h6>
             <div class="grid medium-space" style="margin-block-start: 0;">
                 <div class="s12 l6">
@@ -139,6 +139,12 @@
                         <input type="number" id="profitMargin" value="20" min="0">
                         <label>Profit Margin (%)</label>
                         <output style="padding-inline: 0;">The percentage you want to charge on top of your total production cost.</output>
+                    </div>
+
+                    <div class="field label large border" style="margin-block-start: 1.75rem;">
+                        <input type="number" id="failureBuffer" value="10" min="0">
+                        <label>Failure Buffer (%)</label>
+                        <output style="padding-inline: 0;">Spreads the cost of failed prints across good ones. ~10% for simple PLA, more for tall/support-heavy jobs.</output>
                     </div>
                 </div>
             </div>
@@ -172,6 +178,10 @@
 
             <div class="row" style="font-size: 1rem; margin-block-start: 0.5rem;">
                 <div class="max" style="display: flex; gap: 0.5rem; align-items: center;"><i>calculate</i> Total Production Cost:</div><span class="bold" id="resultTotalCost">RM 0.00</span>
+            </div>
+
+            <div class="row" style="font-size: 1rem; margin-block-start: 0.5rem;">
+                <div class="max" style="display: flex; gap: 0.5rem; align-items: center;"><i>warning</i> Failure Buffer:</div><span class="bold" id="resultFailureBuffer">RM 0.00</span>
             </div>
 
             <hr style="margin-block: 1.25rem; background-color: var(--primary);">
